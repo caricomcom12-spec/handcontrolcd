@@ -1,18 +1,21 @@
 
 name: Build CD HAND CONTROL APK
 
-on:
+"on":
   workflow_dispatch:
+  push:
+    branches:
+      - master
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download source
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Setup Java 21
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,5 +30,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CD-HAND-CONTROL-APK
-          path: |
-            **/build/outputs/apk/release/*.apk
+          path: "**/build/outputs/apk/release/*.apk"
